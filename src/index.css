@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+body{
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background:#050816;
+}
+.scroll-custom::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scroll-custom::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-custom::-webkit-scrollbar-thumb {
+  background: #f2d16d;
+  border-radius: 999px;
+}
+
+.scroll-custom {
+  scrollbar-width: thin;
+  scrollbar-color: #f2d16d transparent;
+}
