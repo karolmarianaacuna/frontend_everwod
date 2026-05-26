@@ -1,0 +1,67 @@
+.hero-robot{
+	width: 260px; /* aumentado */
+	height: 260px; /* aumentado */
+	object-fit: contain;
+	transition: transform .2s ease, filter .25s ease, box-shadow .25s ease;
+}
+
+.hero-robot-large{
+	width: 340px; /* aumentado */
+	height: 340px; /* aumentado */
+}
+
+/* Loading tint: soft UI/UX color overlay using CSS filters */
+.loading-tint{
+	filter: drop-shadow(0 14px 30px rgba(99,147,242,0.22)) saturate(1.2) contrast(1.05) hue-rotate(200deg);
+	transform: scale(1.02);
+}
+
+/* Optional running motion while loading */
+.loading-tint.running-robot{
+	animation: robot-bob 0.9s ease-in-out infinite;
+}
+
+@keyframes robot-bob{
+	0%{ transform: translateY(0) scale(1.02) }
+	50%{ transform: translateY(-6px) scale(1.03) }
+	100%{ transform: translateY(0) scale(1.02) }
+}
+
+/* synchronized pulse when overlay is active */
+.overlay-active .hero-robot{
+	animation: robot-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes robot-pulse{
+	0%{ transform: scale(1.02) }
+	50%{ transform: scale(1.06) }
+	100%{ transform: scale(1.02) }
+}
+
+.running-robot{
+	will-change: transform, filter;
+	animation: robot-run 0.9s steps(8) infinite, robot-bob 0.9s ease-in-out infinite;
+	filter: drop-shadow(0 10px 20px rgba(0,0,0,0.18));
+}
+
+/* subtle horizontal movement and leg-step effect (works well for simple SVGs) */
+@keyframes robot-run{
+	0%{ transform: translateX(0) }
+	50%{ transform: translateX(6px) }
+	100%{ transform: translateX(0) }
+}
+
+@keyframes robot-bob{
+	0%{ transform: translateY(0) }
+	25%{ transform: translateY(-6px) }
+	50%{ transform: translateY(0) }
+	75%{ transform: translateY(-4px) }
+	100%{ transform: translateY(0) }
+}
+
+/* Add a running shadow scale to emphasize motion */
+.running-robot::after{
+	content: '';
+	display:block;
+}
+

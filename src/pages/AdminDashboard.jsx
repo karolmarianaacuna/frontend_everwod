@@ -3,6 +3,7 @@ import { api } from "../api/api";
 
 import logo2 from "../assets/logo2.svg";
 import bot2 from "../assets/bot2.svg";
+import AnalyzingOverlay from "../components/AnalyzingOverlay";
 import { MiniMetric } from "../components/MiniMetric";
 import { PipelineStep } from "../components/PipelineStep";
 
@@ -87,7 +88,7 @@ export default function AdminDashboard() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F4F7FB] flex">
+    <div className={`min-h-screen bg-[#F4F7FB] flex ${isLoading ? 'overlay-active' : ''}`}>
     
 
       <aside className="w-[380px] h-screen bg-[#1F2433] text-white flex flex-col">
@@ -165,7 +166,7 @@ export default function AdminDashboard() {
             <img
               src={bot2}
               alt="Robot"
-              className="w-40 h-40 object-contain"
+              className={`w-40 h-40 object-contain hero-robot ${isLoading ? 'loading-tint' : ''}`}
             />
 
             <div className="relative z-10 max-w-[720px] bg-[#DDF8C8] text-[#162033] rounded-2xl px-8 py-6 shadow-xl">
@@ -326,6 +327,7 @@ export default function AdminDashboard() {
         
         
       </main>
+      <AnalyzingOverlay visible={isLoading} message={isLoading ? 'Analizando conversaciones — espera, no tarda mucho…' : ''} />
     </div>
   );
 }

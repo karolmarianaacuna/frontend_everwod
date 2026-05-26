@@ -5,6 +5,7 @@ import logo2 from "../assets/logo2.svg";
 import bot2 from "../assets/bot2.svg";
 import { MiniMetric } from "../components/MiniMetric";
 import { PipelineStep } from "../components/PipelineStep";
+import AnalyzingOverlay from "../components/AnalyzingOverlay";
 
 export default function ClientDashboard() {
   const workspaceId = 36; // cambia por 36 si ese es tu workspace
@@ -115,11 +116,11 @@ export default function ClientDashboard() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F4F7FB]">
+    <div className={`min-h-screen bg-[#F4F7FB] ${isLoading ? 'overlay-active' : ''}`}>
       <main className="h-screen overflow-y-auto p-8">
         <header className="flex items-center justify-between mb-8 bg-[#2C3140] rounded-3xl p-6 shadow-sm">
           <div className="flex items-center">
-            <img src={bot2} alt="Robot" className="w-40 h-40 object-contain" />
+            <img src={bot2} alt="Robot" className={`w-40 h-40 object-contain hero-robot hero-robot-large ${isLoading ? 'loading-tint' : ''}`} />
 
             <div className="relative z-10 max-w-[720px] bg-[#DDF8C8] text-[#162033] rounded-2xl px-8 py-6 shadow-xl">
               <div
@@ -144,7 +145,6 @@ export default function ClientDashboard() {
             </div>
           </div>
 
-          <img src={logo2} alt="Logo" className="w-36 h-24 object-contain" />
         </header>
 
         <section className="bg-[#DFEAF7] rounded-3xl p-6 flex items-center justify-between mb-6">
@@ -267,6 +267,7 @@ export default function ClientDashboard() {
           </DashboardCard>
         </section>
       </main>
+      <AnalyzingOverlay visible={isLoading} large={true} message={isLoading ? 'Analizando conversaciones para tu workspace — un momento, no tarda mucho…' : ''} />
     </div>
   );
 }
